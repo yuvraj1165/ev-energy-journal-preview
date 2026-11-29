@@ -411,6 +411,8 @@
   }
   .hero-stat{ background:var(--surface); padding:20px 18px; min-width:0; }
   .hero-stat.primary{ background:var(--text); }
+  /* Alternate night-mode accents for future use: slate blue #344563; dark plum #50364A. */
+  :root[data-theme="dark"] .hero-stat.primary{ background:#244D46; }
   .hero-stat .v{
     font-family:'IBM Plex Mono', monospace;
     font-weight:600;
@@ -858,7 +860,7 @@
 </script>
 </head>
 <body>
-<div style="background:#B6542E;color:#fff;font:12px/1.4 monospace;padding:6px 10px;text-align:center;">PREVIEW of develop @ b5c8ebe - not the live site</div>
+<div style="background:#B6542E;color:#fff;font:12px/1.4 monospace;padding:6px 10px;text-align:center;">PREVIEW of develop @ fb714d4 - not the live site</div>
 <div class="wrap">
 
   <header class="site">
@@ -2561,7 +2563,7 @@
   function renderMobileCard() {
     var m = months[selectedIndex];
     mobileKpiValues[0].textContent = money(m.cost);
-    mobileKpiValues[1].textContent = price(m.avg_price);
+    mobileKpiValues[1].textContent = price(m.avg_price) + "/kWh";
     mobileKpiValues[2].textContent = m.neg_pct + "%";
     mobileKpiValues[3].energy.textContent = m.energy.toLocaleString("en-GB", { maximumFractionDigits: 1 }) + " kWh";
     var miles = Math.round(m.miles).toLocaleString("en-GB");
